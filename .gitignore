@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode build files
+build/
+DerivedData/
+*.xcresult
+
+# Personal Xcode settings
+xcuserdata/
+*.xcuserstate
+
+# Swift package build files
+.build/
+
+# Local environment files
+.env
+.env.*
+!.env.example
