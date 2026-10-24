@@ -10,9 +10,9 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         VStack {
-            Image(systemName: "person.3.fill")
+            Image(systemName: "house.fill")
                 .imageScale(.large)
-                .foregroundStyle(.blue)
+                .foregroundStyle(Color.roomEasePrimary)
             Text("Welcome to RoomEase!")
                 .font(.largeTitle)
                 .fontWeight(.bold)
