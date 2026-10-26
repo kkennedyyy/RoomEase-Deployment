@@ -1,7 +1,8 @@
 # RoomEase
 
-RoomEase is an iOS app designed to make shared household management easier.
-The current version displays a SwiftUI welcome screen.
+RoomEase is an iOS app that helps roommates organize chores, schedules, and shared household responsibilites
+
+The current version displats a SwiftUI welcome screen.
 Household features and Supabase integration are planned.
 
 ## External Requirements
