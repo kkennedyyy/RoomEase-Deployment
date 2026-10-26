@@ -13,9 +13,15 @@ struct ContentView: View {
             Image(systemName: "house.fill")
                 .imageScale(.large)
                 .foregroundStyle(Color.roomEasePrimary)
+           
             Text("Welcome to RoomEase!")
                 .font(.largeTitle)
                 .fontWeight(.bold)
+                .multilineTextAlignment(.center)
+            
+            Text("Making shared living easier, one task at a time.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
         .padding()
