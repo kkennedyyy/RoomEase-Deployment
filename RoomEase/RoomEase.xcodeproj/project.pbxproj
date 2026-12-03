@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		61F65B0A30C1012200B5510E /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 61F65B0930C1012200B5510E /* Supabase */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		0C5FB5E8308711F00013C29F /* RoomEase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoomEase.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				61F65B0A30C1012200B5510E /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = RoomEase;
 			packageProductDependencies = (
+				61F65B0930C1012200B5510E /* Supabase */,
 			);
 			productName = RoomEase;
 			productReference = 0C5FB5E8308711F00013C29F /* RoomEase.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = 0C5FB5DF308711F00013C29F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				61F65B0830C1012200B5510E /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0C5FB5E9308711F00013C29F /* Products */;
 			projectDirPath = "";
@@ -328,6 +337,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		61F65B0830C1012200B5510E /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		61F65B0930C1012200B5510E /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 61F65B0830C1012200B5510E /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0C5FB5E0308711F00013C29F /* Project object */;
 }
