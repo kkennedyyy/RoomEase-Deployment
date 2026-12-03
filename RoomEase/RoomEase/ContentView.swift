@@ -38,10 +38,14 @@ struct ContentView: View {
                 .padding(.top)
             }
             .padding()
+            .toolbar {
+                ProfileButton()
+            }
         }
     }
 }
 
 #Preview {
     ContentView()
+        .environment(AppState())
 }
