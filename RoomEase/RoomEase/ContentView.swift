@@ -36,6 +36,14 @@ struct ContentView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(Color.roomEasePrimary)
                 .padding(.top)
+                
+                NavigationLink {
+                ChoresView()
+                } label: {
+                Label("Household Chores", systemImage: "checklist")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.roomEasePrimary)
             }
             .padding()
             .toolbar {
