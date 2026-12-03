@@ -45,7 +45,7 @@ CREATE TABLE public.households (
 -- Prevents duplicate household memberships.
 
 CREATE TABLE public.household_members (
-    id UUID PRIMARY KEY DEFAULT gen_randome_uuid(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     household_id UUID NOT NULL
         REFERENCES public.households(id) ON DELETE CASCADE,
@@ -193,7 +193,7 @@ CREATE TABLE public.inventory_items (
 
     added_by UUID NOT NULL DEFAULT auth.uid(),
 
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     FOREIGN KEY (household_id, added_by)
         REFERENCES public.household_members(
