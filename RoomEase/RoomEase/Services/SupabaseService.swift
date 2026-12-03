@@ -12,5 +12,5 @@ import Supabase
 // Never put the secret key or the database password here.
 let supabase = SupabaseClient(
     supabaseURL: URL(string: "https://vzazluqawrvsheornwsi.supabase.co")!,
-    supabaseKey: "PASTE_PUBLISHABLE_KEY_HERE"
+    supabaseKey: "sb_publishable_IWPpyVj1jk0URLtIKazXDQ_7Gf3BixY"
 )
