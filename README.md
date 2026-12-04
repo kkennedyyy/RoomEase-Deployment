@@ -1,87 +1,61 @@
-# RoomEase
+# 🏠 RoomEase 
 
-RoomEase is an iOS app that helps roommates organize chores, schedules, and shared household responsibilities.
+## Project Overview
 
-The current version displays a SwiftUI welcome screen.
-Household features and Supabase integration are planned.
+RoomEase is an iOS application designed to simplify shared household management by providing roommates with a centralized platform for organizing household responsibilities, managing shared resources, and improving communication.
 
-## External Requirements
+RoomEase aims to reduce common roommate conflicts by making household responsibilities and shared information more transparent and accessible.
 
-- macOS
-- Xcode
-- An iOS Simulator runtime compatible with the project's iOS deployment target.
-- GitHub Desktop for the Git workflow described below.
+## Proof of Concept — v0.1
 
-## Setup
+The Proof of Concept establishes the core application architecture and demonstrates end-to-end communication between the iOS application and the Supabase backend.
 
-1. Sign into GitHub Desktop using your GitHub account.
-2. Select File > Clone Repository > URL.
-3. Enter https://github.com/SCCapstone/Databaes.git.
-4. Choose a local folder and click Clone.
-5. Open RoomEase/RoomEase.xcodeproj from the cloned repository.
+### Core Functionality
 
-The current starter app does not require database configuration,
-Supabase credentials, or additional packages.
+- User authentication and account management
+- Household creation and invitation-based joining
+- Household-specific data management
+- Shared chore creation and completion
+- Shared inventory management
+- Inventory stock monitoring
+- Persistent database storage
+- Household hub and invitation code access
 
-## Building and Running
+### Future Functionality
 
-1. Open RoomEase/RoomEase.xcodeproj in Xcode.
-2. Select the RoomEase scheme.
-3. Select an iPhone iOS simulator as the run destination.
-4. Select Product > Build, or press Command+B, to compile.
-5. Select Product > Run, or press Command+R, to launch.
+- Shared expense tracking
+- Expense splitting and balance calculation
+- Shared household calendar
+- Household announcements
+- Conflict resolution
+- Roommate accountability and leaderboard features
 
-The simulator should display the RoomEase welcome message and icon.
+## Technology Stack
 
-## Deployment
+| Technology | Purpose |
+|---|---|
+| Swift | Application programming language |
+| SwiftUI | Native iOS user interface |
+| Supabase | Backend services and database integration |
+| PostgreSQL | Relational database management |
+| Supabase Authentication | User authentication |
+| Xcode | Application development, debugging, and building |
+| TestFlight | Beta application distribution and testing |
+| GitHub | Version control and project management |
+| Figma | User interface design and prototyping |
 
-The app currently runs locally in the iOS Simulator.
+## Application Architecture
 
-TestFlight distribution is planned but has not been configured.
-Release, signing, and distribution instructions will be added
-when that workflow is implemented.
+RoomEase uses SwiftUI views, data models, application state management, and service components to communicate with Supabase. Household-specific information is stored in a PostgreSQL database and retrieved through the Supabase Swift SDK.
 
-## Testing
+## Testing the Application
 
-Automated tests have not been added yet.
+The Proof of Concept is distributed through Apple TestFlight.
 
-To manually check the current app:
+Refer to the v0.1 GitHub Release for installation instructions, demonstration accounts, testing procedures, and known limitations.
 
-1. Build and run it in an iPhone simulator.
-2. Confirm it launches without crashing.
-3. Confirm the welcome message and icon appear.
+## Project Status
 
-Testing tools and commands will be documented when automated
-tests are added. TestFlight will be used for beta distribution
-and feedback; it does not replace automated tests.
+RoomEase is currently in the Proof of Concept development stage. The current release focuses on establishing the application's core infrastructure and demonstrating functional household management workflows.
 
-## Coding Style
-
-Proposed conventions for team review:
-
-- Follow the Swift API Design Guidelines:
-  https://www.swift.org/documentation/api-design-guidelines/
-- Use UpperCamelCase for type names.
-- Use lowerCamelCase for function and property names.
-- Use four spaces for indentation.
-- Use descriptive names.
-
-## Working with Branches
-
-- main contains the team's shared code.
-- Each team member works on their own branch.
-- Commit related changes with a descriptive message.
-- Build and run the app before pushing code changes.
-- Push your branch and open a pull request into main.
-- Review and resolve conflicts before merging.
-
-Before starting new work, fetch updates and incorporate the
-latest main changes into your working branch.
-
-## Authors
-
-- Brice Odom - BJODOM@email.sc.edu
-- Kennedy Poag - KPOAG@email.sc.edu
-- Kristen Mack - KAM45@email.sc.edu
-- Lauren Gladney — LGLADNEY@email.sc.edu
-- Mackenzie Hughes - MMHUGHES@email.sc.edu
+Additional features will be implemented during subsequent development milestones.
