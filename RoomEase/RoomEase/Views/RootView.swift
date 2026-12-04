@@ -18,8 +18,11 @@ struct RootView: View {
                 ProgressView("Loading RoomEase…")
             } else if appState.userId == nil {
                 AuthView()
-            } else {
-                ContentView()
+                // Route to household setup (12/3-Kennedy)
+            } else if appState.household == nil {
+                HouseholdSetupView()
+            }else {
+                ContentView().id(appState.userId)
             }
         }
         .task {
