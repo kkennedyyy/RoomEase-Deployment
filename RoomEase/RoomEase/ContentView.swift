@@ -4,48 +4,53 @@
 //  RoomEase
 //
 //  Created by Gladney, Lauren on 10/19/26.
+//  Updated by Kennedy Poag on 12/3/2026
 //
+//  Purpose:
+//  Provides main nav. for RoomEase
+//  Original welcome screen was relocated to HomeView.swift
+
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        NavigationStack {
-            VStack {
-                Image(systemName: "house.fill")
-                    .imageScale(.large)
-                    .foregroundStyle(Color.roomEasePrimary)
-               
-                Text("Welcome to RoomEase!")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .multilineTextAlignment(.center)
-                
-                Text("Making shared living easier, one task at a time.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                
-                // Temporary navigation to inventory tracking
-                // until bottom navigation is implemented.
-                NavigationLink {
-                    InventoryView()
-                } label: {
-                    Label("Household Inventory", systemImage: "shippingbox")
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Color.roomEasePrimary)
-                .padding(.top)
+        TabView {
+            NavigationStack {
+                HomeView()
             }
-            .padding()
-            .toolbar {
-                ProfileButton()
+            .tabItem {
+                Label("Home", systemImage: "house")
+            }
+            
+            NavigationStack {
+                ExpensesView()
+            }
+            .tabItem {
+                Label("Expenses", systemImage: "creditcard")
+            }
+            
+            NavigationStack {
+                CalendarView()
+            }
+            .tabItem {
+                Label("Calendar", systemImage: "calendar")
+            }
+            
+            NavigationStack {
+                InventoryView()
+            }
+            .tabItem {
+                Label("Stock", systemImage: "shippingbox")
+            }
+            NavigationStack {
+                HubView()
+            }
+            .tabItem {
+                Label("Hub", systemImage: "square.grid.2x2")
             }
         }
+        .tint(Color.roomEasePrimary)
     }
 }
 
-#Preview {
-    ContentView()
-        .environment(AppState())
-}
