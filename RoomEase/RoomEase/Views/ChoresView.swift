@@ -11,6 +11,9 @@ struct ChoresView: View {
 
     @Environment(AppState.self) private var appState
     @State private var choreState = ChoreState()
+    @State private var editingChore: Chore?
+    @State private var showingNewChore = false
+    @State private var isCompleting = false
 
     var body: some View {
         ScrollView {
@@ -24,12 +27,16 @@ struct ChoresView: View {
 
                     ProgressView("Loading chores...")
 
-                } else if let error = choreState.errorMessage {
-
-                    Text(error)
-                        .foregroundStyle(.red)
-
                 } else {
+                    if let error = choreState.errorMessage {
+                        Text(error)
+                            .foregroundStyle(.red)
+                        Button("Try Again") {
+                            Task {
+                                await choreState.loadChores(householdId: appState.household?.id)
+                            }
+                        }
+                    }
 
                     // Pending chores
                     Text("Pending Chores")
@@ -44,14 +51,18 @@ struct ChoresView: View {
 
                         ChoreRowView(
                             chore: chore,
-                            assigneeName: chore.assignedTo == appState.userId
-                                ? "You" : "Roommate",
-                            canComplete: chore.assignedTo == appState.userId,
+                            assigneeName: appState.name(for: chore.assignedTo),
+                            canComplete: chore.assignedTo == appState.userId && !isCompleting,
                             onComplete: {
                                 Task {
+                                    guard !isCompleting else { return }
+                                    isCompleting = true
+                                    defer { isCompleting = false }
                                     await choreState.completeChore(chore)
                                 }
-                            }
+                            },
+                            onEdit: chore.canEdit(userId: appState.userId) && !isCompleting
+                                ? { editingChore = chore } : nil
                         )
                     }
 
@@ -69,8 +80,7 @@ struct ChoresView: View {
 
                         ChoreRowView(
                             chore: chore,
-                            assigneeName: chore.assignedTo == appState.userId
-                                ? "You" : "Roommate",
+                            assigneeName: appState.name(for: chore.assignedTo),
                             canComplete: false,
                             onComplete: {}
                         )
@@ -82,12 +92,30 @@ struct ChoresView: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Chores")
-        .task(id: appState.household?.id) {
-            if let householdId = appState.household?.id {
-                await choreState.loadChores(
-                    householdId: householdId
-                )
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showingNewChore = true
+                } label: {
+                    Label("Add Chore", systemImage: "plus")
+                }
+                .disabled(appState.household == nil || isCompleting)
             }
+        }
+        .sheet(isPresented: $showingNewChore) {
+            if let householdId = appState.household?.id {
+                ChoreEditorView(householdId: householdId, choreState: choreState)
+            }
+        }
+        .sheet(item: $editingChore) { chore in
+            ChoreEditorView(
+                chore: chore,
+                householdId: chore.householdId,
+                choreState: choreState
+            )
+        }
+        .task(id: appState.household?.id) {
+            await choreState.loadChores(householdId: appState.household?.id)
         }
         .refreshable {
             if let householdId = appState.household?.id {

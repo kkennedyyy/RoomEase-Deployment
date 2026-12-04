@@ -21,6 +21,7 @@ struct HomeView: View {
 
     // Use chore state management
     @State private var choreState = ChoreState()
+    @State private var editingChore: Chore?
 
     // Chore creation form
     @State private var choreTitle = ""
@@ -124,7 +125,9 @@ struct HomeView: View {
                             Task {
                                 await completeChore(chore)
                             }
-                        }
+                        },
+                        onEdit: chore.canEdit(userId: appState.userId) && !busy
+                            ? { editingChore = chore } : nil
                     )
                 }
             }
@@ -243,6 +246,13 @@ struct HomeView: View {
                 ProgressView()
             }
         }
+        .sheet(item: $editingChore) { chore in
+            ChoreEditorView(
+                chore: chore,
+                householdId: chore.householdId,
+                choreState: choreState
+            )
+        }
         .navigationTitle("RoomEase")
         .tint(Color.roomEasePrimary)
         .scrollDismissesKeyboard(.interactively)
@@ -274,13 +284,7 @@ struct HomeView: View {
     // Retrieve chores using Kristen's ChoreState
     private func loadChores() async {
 
-        guard let householdId = appState.household?.id else {
-            return
-        }
-
-        await choreState.loadChores(
-            householdId: householdId
-        )
+        await choreState.loadChores(householdId: appState.household?.id)
     }
 
     // Calculate a roommate's completed chore score
@@ -330,11 +334,9 @@ struct HomeView: View {
             dueDate: dueDate
         )
 
-        // ChoreState saves and reloads the chores
-        await choreState.addChore(newChore)
-
-        // Clear the form only if no error was reported
-        if choreState.errorMessage == nil {
+        // Clear the form only after the database confirms the save.
+        let wasSaved = await choreState.addChore(newChore)
+        if wasSaved {
 
             choreTitle = ""
             choreDescription = ""
