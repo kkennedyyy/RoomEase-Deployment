@@ -13,7 +13,6 @@ struct ChoreRowView: View {
     let assigneeName: String
     let canComplete: Bool
     let onComplete: () -> Void
-    var onEdit: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -63,16 +62,6 @@ struct ChoreRowView: View {
             }
 
             Spacer()
-
-            if let onEdit {
-                Button(action: onEdit) {
-                    Image(systemName: "pencil")
-                        .font(.title3)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Edit \(chore.title)")
-                .padding(.trailing, 8)
-            }
 
             // Completion button
             Button(action: onComplete) {
